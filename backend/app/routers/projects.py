@@ -1,3 +1,5 @@
+from typing import List
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -9,7 +11,7 @@ from app.services.auth import get_current_user
 router = APIRouter()
 
 
-@router.get("", response_model=list[ProjectSchema])
+@router.get("", response_model=List[ProjectSchema])
 def list_projects(db: Session = Depends(get_db), current_user=Depends(get_current_user)):
     return db.query(Project).filter(Project.owner_id == current_user.id).all()
 

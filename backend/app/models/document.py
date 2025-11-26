@@ -14,7 +14,8 @@ class DocumentConfig(Base):
     project_id = Column(Integer, ForeignKey("projects.id"))
     doc_type = Column(String, nullable=False)
     title = Column(String, nullable=True)
-    metadata = Column(JSON, nullable=True)
+    meta = Column(JSON, nullable=True)
+
     created_at = Column(DateTime, default=datetime.utcnow)
 
     project = relationship("Project", back_populates="document_config")
